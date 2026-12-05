@@ -116,7 +116,7 @@ footer section {
     background-color: #18142b;
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: start;
     justify-content: space-between;
     width: 100%;
     max-width: 100%;
