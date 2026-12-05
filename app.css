@@ -114,7 +114,8 @@ footer section {
 
   .container {
     background-color: #18142b;
-    flex-direction: column;
+    display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     width: 100%;
