@@ -248,10 +248,9 @@
         </section>
 
         <div class="percentage_section">
-          <div class="p-4">
+          <div>
             <span class="number_container"><span class="number m-2" data-value="3">3 </span>+<br /></span><span class="caption">
-              Experience</span
-            >
+              Experience</span >
           </div>
 
           <div>
@@ -260,7 +259,7 @@
             >
           </div>
           <div>
-            <span class="number m-2"  data-value="25">25 </span>+<br /><span class="caption"
+            <span class="number m-2 "  data-value="25">25 </span>+<br /><span class="caption"
               >Projects Completed</span
             >
           </div>
@@ -299,26 +298,37 @@
     mobileMenu.classList.toggle('hidden');
   }); */
 
-  // Get allvalues using querySelectorAll
-let allvalues = document.querySelectorAll(".number");
 
-// Start forEach loop for displaying the animated values
-allvalues.forEach((singlevalue) => {
-    let startValue = 0;
-    let endValue = parseInt(singlevalue.getAttribute("data-value"));
-    let duration = Math.floor(2000 / endValue);
 
-    /* Counter for increasing the values & display */
-    let counter = setInterval(function () {
+const section = document.querySelector(".percentage_section");
+const allValues = document.querySelectorAll(".number");
+
+const observer = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    allValues.forEach((singleValue) => {
+      let startValue = 0;
+      const endValue = parseInt(singleValue.dataset.value, 10);
+
+      if (!Number.isFinite(endValue) || endValue <= 0) return;
+
+      const duration = Math.floor(2000 / endValue);
+
+      const counter = setInterval(() => {
         startValue += 1;
-        singlevalue.textContent = startValue;
-        // Clearing the interval
-        if (startValue == endValue) {
-            clearInterval(counter);
-        }
-    }, duration);
+        singleValue.textContent = startValue;
 
-});
+        if (startValue >= endValue) {
+          clearInterval(counter);
+        }
+      }, duration);
+    });
+
+    observer.unobserve(section);
+  }
+}, { threshold: 0.2 });
+
+observer.observe(section);
+
   function openNav() {
   document.getElementById("mySidenav").style.width = "250px";
 }
