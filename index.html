@@ -6,6 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="description" content="My landing page!" />
     <title>My landing page</title>
+    <link rel="icon" type="image/png" href="./images/folder.png">
     <link rel="stylesheet" href="./app.css" />
     <link
       rel="stylesheet"
@@ -27,13 +28,13 @@
     </style>
   </head>
   <body>
-    <header class="container  p-4">
+    <header class="container  p-4" style="min-width: 330px;">
       <h1 class="mb-1" style="height: 44px;
     display: flex;
     align-items: center;"><i class="fa-solid fa-laptop-code"></i>DORCAS</h1>
       
       <nav class="hidden  md:flex">
-        <a href="#"> <i class="fa-regular fa-house"></i>Home</a>
+        <a href="#top"> <i class="fa-regular fa-house"></i>Home</a>
         <a href="#skills"> <i class="fa-solid fa-cubes-stacked"></i> Skills </a>
         <a href="#projects"> <i class="fa-solid fa-cubes-stacked"></i> Projects</a>
         <a href="#about"> <i class="fa-regular fa-user"></i> About</a>
@@ -41,7 +42,7 @@
       </nav>  
         <!-- Hamburger Button (Mobile Only) -->
          <div>
-      <button id="menu-btn" class="md:hidden">
+      <button id="menu-btn" class="md:hidden" onclick="openNav()">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -49,8 +50,15 @@
     
     
     <!-- Mobile Menu (Hidden by Default) -->
-  
-    <div id="mobile-menu" class="hidden md:hidden pb-4  ">
+  <div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+ <a href="#"> <i class="fa-regular fa-house"></i>Home</a>
+        <a href="#skills"> <i class="fa-solid fa-cubes-stacked"></i> Skills </a>
+        <a href="#projects"> <i class="fa-solid fa-cubes-stacked"></i> Projects</a>
+        <a href="#about"> <i class="fa-regular fa-user"></i> About</a>
+        <a href="#"> <i class="fa-regular fa-envelope"></i>Contact</a>
+</div>
+<!--     <div id="mobile-menu" class="hidden md:hidden pb-4  ">
       <nav class="flex flex-col gap-4 w-min-[330px]">
         <a href="#"> <i class="fa-regular fa-house"></i>Home</a>
         <a href="#skills"> <i class="fa-solid fa-cubes-stacked"></i> Skills </a>
@@ -58,11 +66,11 @@
         <a href="#about"> <i class="fa-regular fa-user"></i> About</a>
         <a href="#"> <i class="fa-regular fa-envelope"></i>Contact</a>
       </nav>
-    </div>
+    </div> -->
     </div>
     </header>
 
-    <main>
+    <main id="top">
       <section class="hero bg-linear-to-br from-regal-blue to-dark-purple">
         <section class="slogan ">
           <h1 class="text-5xl font-extrabold text-white mb-4 ">
@@ -71,7 +79,7 @@
            <div class="typewriter"><h1 class="text-5xl font-extrabold text-white mb-4 ">
            Digital Playground
           </h1></div>
-          <p class="text-white mb-4">
+          <p class="intro text-white mb-4 ">
             I'm Dorcas , a passionate developer who<br />
             transforms ideas into interactive web experiences.
           </p>
@@ -204,22 +212,20 @@
             </a>
             </div>
           </div>
-          <div class="card p-4 bg-white rounded-lg shadow-md p-8 mb-4 m-4">
+         <div class="card p-4 bg-white rounded-lg shadow-md p-8 mb-4 ">
             <div class="main-content">
-              <div class="header">
-                <i class="text-5xl text-dark-purple fa-solid fa-database"></i>
+              <a href="https://dorcas-code.github.io/pokedox/" target="_blank">
+              <div class="header project_header">
+                <img src="./images/pokedox.png" />
               </div>
-              <h3 class="text-2xl/7 font-medium heading">Database & Cloud</h3>
+              <h3 class="text-2xl/7 font-medium heading">Pokedox</h3>
 
-              <div class="categories">
-                <span>MySQL</span>
-                <span>PostgreSQL</span>
-                <span>Sequelize</span>
+              <div class="categories  mb-4">
+              
+                 <span> JavaScript</span>
+                <span> Async-await</span>
               </div>
-              <div class="categories my-2 mx-auto">
-                <span>Git</span>
-                <span>Docker</span>
-              </div>
+            </a>
             </div>
           </div>
         </section>
@@ -262,25 +268,27 @@
     </main>
 
     <footer class="p-4">
-      <section class="mb-2">
+      <section class="mb-4">
         <h1><i class="fa-solid fa-laptop-code"></i>DORCAS</h1>
         Began with a Web technology degree, debugging, and building projects
-        that solve real-world problems.
+        that solve real-world problems.<br /><br />
       </section>
       <section>
         <b>Quick Links</b><br />
-        Home<br />
-        Skills<br />
-        About
+        <a href="#top">Home</a><br />
+       <a href="#skills">  Skills </a><br />
+        <a href="#projects">  Projects</a><br />
+        <a href="#about"> About</a><br />
+    
       </section>
-      <section>
+      <!-- <section>
         <b>Contact</b><br />
         Email: hello@abc.com<br />
         Phone: (555) 123-4567
-      </section>
+      </section> -->
     </footer>
    <script>
-  // Get the button and menu elements
+/*   // Get the button and menu elements
   const menuBtn = document.getElementById('menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   
@@ -288,7 +296,15 @@
   menuBtn.addEventListener('click', () => {
     // Toggle the 'hidden' class
     mobileMenu.classList.toggle('hidden');
-  });
+  }); */
+
+  function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+}
+
+function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+}
 </script>
   </body>
 </html>
