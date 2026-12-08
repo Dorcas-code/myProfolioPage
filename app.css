@@ -84,7 +84,7 @@ p {
 
 .number {
   font-weight: 700;
-  color: rgb(4, 0, 255);
+  color: rgb(34, 14, 107);
 }
 
 footer {
@@ -436,4 +436,19 @@ footer section {
 @media screen and (max-height: 450px) {
   .sidenav {padding-top: 15px;}
   .sidenav a {font-size: 18px;}
+}
+
+.fade-in {
+  animation: 1.5s fadeIn;
+}
+
+@keyframes fadeIn {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
 }
