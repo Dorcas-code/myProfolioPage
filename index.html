@@ -6,6 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="description" content="My landing page!" />
     <title>My landing page</title>
+    <script src="script.js" defer></script>
     <link rel="icon" type="image/png" href="./images/folder.png">
     <link rel="stylesheet" href="./app.css" />
     <link
@@ -248,18 +249,18 @@
 
         <div class="percentage_section">
           <div>
-            <span class="number m-2">3+ </span><br /><span class="caption">
+            <span class="number m-2" data-value="3">3 </span>+<br /><span class="caption">
               Experience</span
             >
           </div>
 
           <div>
-            <span class="number m-2">98% </span><br /><span class="caption"
+            <span class="number m-2 " data-value="98">98 </span>%<br /><span class="caption"
               >Satisfaction</span
             >
           </div>
           <div>
-            <span class="number m-2">25+ </span><br /><span class="caption"
+            <span class="number m-2"  data-value="25">25 </span>+<br /><span class="caption"
               >Projects Completed</span
             >
           </div>
@@ -298,6 +299,26 @@
     mobileMenu.classList.toggle('hidden');
   }); */
 
+  // Get allvalues using querySelectorAll
+let allvalues = document.querySelectorAll(".number");
+
+// Start forEach loop for displaying the animated values
+allvalues.forEach((singlevalue) => {
+    let startValue = 0;
+    let endValue = parseInt(singlevalue.getAttribute("data-value"));
+    let duration = Math.floor(2000 / endValue);
+
+    /* Counter for increasing the values & display */
+    let counter = setInterval(function () {
+        startValue += 1;
+        singlevalue.textContent = startValue;
+        // Clearing the interval
+        if (startValue == endValue) {
+            clearInterval(counter);
+        }
+    }, duration);
+
+});
   function openNav() {
   document.getElementById("mySidenav").style.width = "250px";
 }
