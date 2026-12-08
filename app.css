@@ -358,6 +358,23 @@ footer section {
     typing 3.5s steps(40, end),
     blink-caret .75s step-end infinite; 
 }
+   @media (max-width: 768px) {
+.typewriter h1{
+  font-size: 36px;
+  line-height: 40px;
+    padding-top: 12px;
+  padding-bottom: 12px;
+  vertical-align: middle;
+   
+}
+
+.slogan h1{
+  font-size: 36px;
+  line-height: 36px;
+
+}
+   }
+
 
    @media (max-width: 480px) {
 .typewriter h1{
@@ -374,9 +391,7 @@ footer section {
   line-height: 32px;
 
 }
-.slogan{
-  padding: 0 30px;
-}
+
 .intro{
   display: none;
 }
