@@ -469,6 +469,8 @@ footer section {
 
 .fade-in {
   animation: 1.5s fadeIn;
+    timeline-trigger: --trigger view() entry 100% exit 0%;
+  animation-trigger: --trigger play-forwards;
 }
 
 @keyframes fadeIn {
